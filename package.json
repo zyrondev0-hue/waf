@@ -6,6 +6,6 @@
     "start": "node waf_solver.js"
   },
   "dependencies": {
-    "playwright": "^1.52.0"
+    "playwright": "1.52.0"
   }
 }
