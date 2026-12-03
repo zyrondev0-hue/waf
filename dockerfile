@@ -1,17 +1,20 @@
-# Use the official Playwright image (version number should match the playwright version in your package.json)
+# Official Microsoft Playwright image — includes Chromium + all system deps
 FROM mcr.microsoft.com/playwright:v1.52.0-noble
 
 WORKDIR /app
 
-# Copy dependency files and install npm packages
+# Install npm deps first (better layer caching)
 COPY package*.json ./
 RUN npm ci
 
-# Copy the remaining code
+# Copy application code
 COPY . .
 
-# Railway will inject the PORT environment variable, your script already reads process.env.PORT
-# Default 5555 is fine, Railway will automatically map it
+# Playwright browsers live here in the official image
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+ENV NODE_OPTIONS=--max-old-space-size=4096
 
-# Start the application
+# Railway injects PORT; your script reads process.env.PORT (defaults 5555)
+EXPOSE 5555
+
 CMD ["node", "waf_solver.js"]
