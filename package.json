@@ -1,0 +1,11 @@
+{
+  "name": "waf-solver",
+  "version": "1.0.0",
+  "main": "waf_solver.js",
+  "scripts": {
+    "start": "node waf_solver.js"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0"
+  }
+}
